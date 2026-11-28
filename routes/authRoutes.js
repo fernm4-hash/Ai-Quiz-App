@@ -74,25 +74,25 @@ router.post('/login', async (req, res) => {
 
 router.get('/me', async (req, res) => {
     try {
-        if(!req.session.userId){
+        if (!req.session.userId) {
             return res.status(401).json({ "message": "Not authenticated!" })
         }
         const user = await User.findById(req.session.userId)
 
-        if(!user){
+        if (!user) {
             return res.status(401).json({ "message": "User not found!" })
         }
 
-        return res.status(200).json({ id:user.id, username: user.username, email: user.email })
-    } catch(error){
+        return res.status(200).json({ id: user.id, username: user.username, email: user.email })
+    } catch (error) {
         console.error(error)
         return res.status(500).json({ "message": "Failed to retrieve user information!" })
-     }
+    }
 })
 
-router.post('/logout', (req,res) =>{
-    req.session.destroy((error)=>{
-        if(error){
+router.post('/logout', (req, res) => {
+    req.session.destroy((error) => {
+        if (error) {
             console.error(error)
             return res.status(500).json({ "message": "Failed to log out!" })
         }
