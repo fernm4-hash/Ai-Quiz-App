@@ -1,6 +1,7 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
 const User = require("../models/User");
+const requireAuth = require("../middleware/requireAuth")
 
 const router = express.Router()
 
@@ -11,11 +12,40 @@ router.post('/signup', async (req, res) => {
         if (!username || !email || !password) {
             return res.status(400).json({ "message": "All fields are required!" })
         }
+         if(typeof username !== "string" || typeof password !== "string" || typeof email !== "string"){
+            return res.status(400).json({ "message": "Username, email, and password must be strings!" })
+        }
+
+        if(username.trim() === "" || password.trim() === ""|| email.trim() === ""){
+            return res.status(400).json({ "message": "Fields cannot contain only whitespace!" })
+        }
+
+        if(username.trim().length < 3 || username.trim().length > 30){
+            return res.status(400).json({ "message": "Username must be between 3 and 30 characters!" })
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+        if(!emailRegex.test(email.trim())){
+            return res.status(400).json({ "message": "Invalid email format!" })
+        }
+
+        if(password.length < 4){
+            return res.status(400).json({ "message": "Password must be at least 4 characters!" })
+        }
+
+        if(Buffer.byteLength(password, "utf8") > 72){
+            return res.status(400).json({ "message": "Password must not exceed 72 bytes!" })
+        }
+
+        const normalizedUsername = username.trim()
+        const normalizedEmail = email.trim().toLowerCase()
+
 
         const existUser = await User.findOne({
             $or: [
-                { username },
-                { email }
+                { username: normalizedUsername },
+                { email: normalizedEmail }
             ]
         })
 
@@ -25,7 +55,7 @@ router.post('/signup', async (req, res) => {
 
         const hashedPass = await bcrypt.hash(password, 10)
 
-        const newUser = await User.create({ username, email, "password": hashedPass })
+        const newUser = await User.create({ username: normalizedUsername, email: normalizedEmail, "password": hashedPass })
 
         return res.status(201).json({ "message": "User registered successfully!" })
     } catch (error) {
@@ -40,7 +70,12 @@ router.post('/login', async (req, res) => {
         if (!username || !password) {
             return res.status(400).json({ "message": "Username and password are required!" })
         }
-        const user = await User.findOne({ username })
+        if(typeof username !== "string" || typeof password !== "string"){
+            return res.status(400).json({ "message": "Username and password must be strings!" })
+
+        }
+        const normalizedUsername = username.trim()
+        const user = await User.findOne({ username: normalizedUsername })
         if (!user) {
             return res.status(401).json({ "message": "Invalid username or password!" })
         }
@@ -72,11 +107,8 @@ router.post('/login', async (req, res) => {
     }
 })
 
-router.get('/me', async (req, res) => {
+router.get('/me', requireAuth, async (req, res) => {
     try {
-        if (!req.session.userId) {
-            return res.status(401).json({ "message": "Not authenticated!" })
-        }
         const user = await User.findById(req.session.userId)
 
         if (!user) {
