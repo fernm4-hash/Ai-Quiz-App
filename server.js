@@ -2,7 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose')
 const authRoutes = require('./routes/authRoutes')
 const session = require('express-session')
-const {MongoStore} = require('connect-mongo')
+const { MongoStore } = require('connect-mongo')
 
 
 const dotenv = require('dotenv')
@@ -11,7 +11,7 @@ dotenv.config()
 const app = express();
 const port = 3000;
 
-app.use(express.json()) 
+app.use(express.json())
 
 app.use(session({
     secret: process.env.SESSION_SECRET,
@@ -35,12 +35,12 @@ app.get('/', (req, res) => {
     res.send('Hello World!');
 });
 
-mongoose.connect(process.env.MONGODB_URI).then(()=>{
+mongoose.connect(process.env.MONGODB_URI).then(() => {
     console.log("Connected to MongoDB successfully!")
-    app.listen(port,()=>{
+    app.listen(port, () => {
         console.log("Connected to port 3000")
     })
-}).catch((error)=>{
+}).catch((error) => {
     console.error(error.message)
 })
 
