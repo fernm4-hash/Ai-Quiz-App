@@ -1,23 +1,46 @@
-const mongoose = require("mongoose");
-require("dotenv").config();
+const express = require('express');
+const mongoose = require('mongoose')
+const authRoutes = require('./routes/authRoutes')
+const session = require('express-session')
+const {MongoStore} = require('connect-mongo')
 
-const express = require("express");
+
+const dotenv = require('dotenv')
+dotenv.config()
 
 const app = express();
-const PORT = 3000;
+const port = 3000;
 
-app.get("/", (req, res) => {
-    res.send("Welcome to AI Quiz Generator!");
+app.use(express.json()) 
+
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({
+        mongoUrl: process.env.MONGODB_URI
+    }),
+    cookie: {
+        httpOnly: true,
+        secure: false,
+        sameSite: "lax",
+        maxAge: 1000 * 60 * 60 * 24
+    }
+}))
+
+
+app.use("/api/auth", authRoutes)
+
+app.get('/', (req, res) => {
+    res.send('Hello World!');
 });
 
-mongoose.connect(process.env.MONGODB_URI)
-    .then(() => {
-        console.log("Connected to MongoDB successfully!");
+mongoose.connect(process.env.MONGODB_URI).then(()=>{
+    console.log("Connected to MongoDB successfully!")
+    app.listen(port,()=>{
+        console.log("Connected to port 3000")
     })
-    .catch((error) => {
-        console.error("MongoDB connection failed:", error.message);
-    });
+}).catch((error)=>{
+    console.error(error.message)
+})
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
