@@ -4,9 +4,10 @@ const authRoutes = require('./routes/authRoutes')
 const session = require('express-session')
 const { MongoStore } = require('connect-mongo')
 
-
 const dotenv = require('dotenv')
 dotenv.config()
+
+const quizRoutes = require('./routes/quizRoutes')
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -30,6 +31,7 @@ app.use(session({
 
 
 app.use("/api/auth", authRoutes)
+app.use("/api/quiz", quizRoutes)
 
 app.get('/', (req, res) => {
     res.send('Hello World!');
