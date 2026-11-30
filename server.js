@@ -30,13 +30,14 @@ app.use(session({
     }
 }))
 
+app.use(express.static("public"))
 
 app.use("/api/auth", authRoutes)
 app.use("/api/quiz", quizRoutes)
 app.use("/api/results", resultRoutes)
 
 app.get('/', (req, res) => {
-    res.send('Hello World!');
+    res.redirect("/login.html")
 });
 
 mongoose.connect(process.env.MONGODB_URI).then(() => {
