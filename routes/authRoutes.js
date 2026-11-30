@@ -12,29 +12,29 @@ router.post('/signup', async (req, res) => {
         if (!username || !email || !password) {
             return res.status(400).json({ "message": "All fields are required!" })
         }
-         if(typeof username !== "string" || typeof password !== "string" || typeof email !== "string"){
+        if (typeof username !== "string" || typeof password !== "string" || typeof email !== "string") {
             return res.status(400).json({ "message": "Username, email, and password must be strings!" })
         }
 
-        if(username.trim() === "" || password.trim() === ""|| email.trim() === ""){
+        if (username.trim() === "" || password.trim() === "" || email.trim() === "") {
             return res.status(400).json({ "message": "Fields cannot contain only whitespace!" })
         }
 
-        if(username.trim().length < 3 || username.trim().length > 30){
+        if (username.trim().length < 3 || username.trim().length > 30) {
             return res.status(400).json({ "message": "Username must be between 3 and 30 characters!" })
         }
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-        if(!emailRegex.test(email.trim())){
+        if (!emailRegex.test(email.trim())) {
             return res.status(400).json({ "message": "Invalid email format!" })
         }
 
-        if(password.length < 4){
+        if (password.length < 4) {
             return res.status(400).json({ "message": "Password must be at least 4 characters!" })
         }
 
-        if(Buffer.byteLength(password, "utf8") > 72){
+        if (Buffer.byteLength(password, "utf8") > 72) {
             return res.status(400).json({ "message": "Password must not exceed 72 bytes!" })
         }
 
@@ -70,7 +70,7 @@ router.post('/login', async (req, res) => {
         if (!username || !password) {
             return res.status(400).json({ "message": "Username and password are required!" })
         }
-        if(typeof username !== "string" || typeof password !== "string"){
+        if (typeof username !== "string" || typeof password !== "string") {
             return res.status(400).json({ "message": "Username and password must be strings!" })
 
         }

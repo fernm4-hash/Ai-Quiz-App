@@ -8,6 +8,7 @@ const dotenv = require('dotenv')
 dotenv.config()
 
 const quizRoutes = require('./routes/quizRoutes')
+const resultRoutes = require('./routes/resultRoutes')
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -32,6 +33,7 @@ app.use(session({
 
 app.use("/api/auth", authRoutes)
 app.use("/api/quiz", quizRoutes)
+app.use("/api/results", resultRoutes)
 
 app.get('/', (req, res) => {
     res.send('Hello World!');

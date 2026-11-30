@@ -51,36 +51,36 @@ Do not include Markdown, code fences, or additional text.
 
     const quiz = JSON.parse(response.text)
 
-    if(!quiz || !quiz.title || typeof quiz.title !== "string" || quiz.title.trim() === ""){
+    if (!quiz || !quiz.title || typeof quiz.title !== "string" || quiz.title.trim() === "") {
         throw new Error("Invalid quiz title received from Gemini!")
     }
 
-    if(Array.isArray(quiz.questions) === false || quiz.questions.length !== questionCount){
+    if (Array.isArray(quiz.questions) === false || quiz.questions.length !== questionCount) {
         throw new Error("Invalid questions array received from Gemini!")
     }
 
-    for(const question of quiz.questions){
-        if(!question|| typeof question.question !== "string" || question.question.trim() === ""){
+    for (const question of quiz.questions) {
+        if (!question || typeof question.question !== "string" || question.question.trim() === "") {
             throw new Error("Invalid question text received from Gemini!")
         }
-        if(Array.isArray(question.options) === false || question.options.length !== 4){
+        if (Array.isArray(question.options) === false || question.options.length !== 4) {
             throw new Error("Invalid answer options received from Gemini!")
         }
-        for(const option of question.options){
-            if(typeof option !== "string" || option.trim() === ""){
+        for (const option of question.options) {
+            if (typeof option !== "string" || option.trim() === "") {
                 throw new Error("Invalid answer option received from Gemini!")
             }
         }
         const uniqueOptions = new Set(question.options)
-        if(uniqueOptions.size !== 4){
+        if (uniqueOptions.size !== 4) {
             throw new Error("Duplicate answer options received from Gemini!")
         }
 
-        if(Number.isInteger(question.correctAnswer) === false || question.correctAnswer < 0 || question.correctAnswer > 3){
+        if (Number.isInteger(question.correctAnswer) === false || question.correctAnswer < 0 || question.correctAnswer > 3) {
             throw new Error("Invalid correct answer received from Gemini!")
         }
 
-        if(typeof question.explanation !== "string" || question.explanation.trim() === ""){
+        if (typeof question.explanation !== "string" || question.explanation.trim() === "") {
             throw new Error("Invalid explanation received from Gemini!")
         }
     }
