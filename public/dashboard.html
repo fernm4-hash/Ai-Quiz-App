@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Ai Quiz Generator</h1>
+        <a href="/stats.html">Stats</a>
+        <button type="button" id="logoutBtn">Logout</button>
+    </header>
+    <main>
+        <h2 id="welcomeMsg">Welcome User</h2>
+        <p id = "message"></p>
+        <form id = "quizForm">
+            <label for="topic">Topic</label>
+            <input type="text" name="topic" id="topic" maxlength="100" required>
+
+            <label for="difficulty">Difficulty</label>
+            <select name="difficulty" id="difficulty" required>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+
+            <label for="questionCount">Question Count</label>
+            <input type="number" name="questionCount" id="questionCount" value="5" max="10" min="1" step="1">
+
+            <input type="submit" name="generateQuiz" id="generateQuiz" value="Generate Quiz">
+        </form>
+    </main>
+    <script src="/js/dashboard.js"></script>
+</body>
+
+</html>
