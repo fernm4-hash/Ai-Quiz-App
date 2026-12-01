@@ -30,6 +30,19 @@ app.use(session({
     }
 }))
 
+function requirePageAuth(req, res, next){
+    if(req.session.userId){
+        next()
+    }else{
+        res.redirect("/login.html")
+    }
+}
+
+app.use("/dashboard.html",requirePageAuth)
+app.use("/quiz.html",requirePageAuth)
+app.use("/stats.html",requirePageAuth)
+
+
 app.use(express.static("public"))
 
 app.use("/api/auth", authRoutes)
@@ -48,4 +61,6 @@ mongoose.connect(process.env.MONGODB_URI).then(() => {
 }).catch((error) => {
     console.error(error.message)
 })
+
+
 
