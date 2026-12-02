@@ -1,0 +1,184 @@
+const logoutBtn = document.getElementById("logoutBtn")
+const quizTitle = document.getElementById("quizTitle")
+const quizInfo = document.getElementById("quizInfo")
+const message = document.getElementById("message")
+const quizForm = document.getElementById("quizForm")
+const questionsContainer = document.getElementById("questionsContainer")
+const submitQuiz = document.getElementById("submitQuiz")
+const resultsContainer = document.getElementById("resultsContainer")
+
+const storedQuiz = sessionStorage.getItem("currentQuiz")
+
+if (!storedQuiz) {
+    window.location.href = "/dashboard.html"
+} else {
+    try {
+        const quizData = JSON.parse(storedQuiz)
+        console.log(quizData)
+        quizTitle.textContent = quizData.quiz.title
+        quizInfo.textContent = `Difficulty: ${quizData.difficulty} | Questions: ${quizData.questionCount}`
+        quizData.quiz.questions.forEach((question, index) => {
+            const questionCard = document.createElement("div")
+            questionCard.classList.add("questionCard")
+            const questionTitle = document.createElement("h3")
+            questionTitle.textContent = `${index + 1}. ${question.question}`
+            questionCard.appendChild(questionTitle)
+            questionsContainer.appendChild(questionCard)
+
+            question.options.forEach((option, optionIndex) => {
+                const radioBtn = document.createElement("input")
+                radioBtn.type = "radio"
+                radioBtn.name = `question${index}`
+                radioBtn.value = optionIndex
+                radioBtn.id = `question${index}-option${optionIndex}`
+                radioBtn.required = true
+                const labelBtn = document.createElement("label")
+                labelBtn.htmlFor = radioBtn.id
+                labelBtn.textContent = option
+                const optionDiv = document.createElement("div")
+                optionDiv.classList.add("option")
+                optionDiv.appendChild(radioBtn)
+                optionDiv.appendChild(labelBtn)
+                questionCard.appendChild(optionDiv)
+            })
+        });
+
+        let quizComplete = false
+
+        quizForm.addEventListener("submit", async (event) => {
+            event.preventDefault()
+            if (quizComplete === true) {
+                return
+            }
+            const userAnswers = []
+            quizData.quiz.questions.forEach((question, index) => {
+                const selectedAnswer = document.querySelector(`input[name=question${index}]:checked`)
+                if (selectedAnswer) {
+                    userAnswers.push(Number(selectedAnswer.value))
+                }
+            })
+            if (userAnswers.length !== quizData.quiz.questions.length) {
+                message.textContent = "Please Answer all the Questions!"
+                return
+            }
+
+            quizComplete = true
+
+            submitQuiz.disabled = true
+            submitQuiz.value = "Quiz Complete"
+
+            const radioButtons = questionsContainer.querySelectorAll('input[type="radio"]')
+
+            radioButtons.forEach((radioButton) => {
+                radioButton.disabled = true
+            })
+
+
+            let correctAnswer = 0
+            quizData.quiz.questions.forEach((question, index) => {
+                if (userAnswers[index] === question.correctAnswer) {
+                    correctAnswer++
+                }
+            })
+            const score = (correctAnswer / quizData.quiz.questions.length) * 100
+
+
+            const resultData = {
+                topic: quizData.topic,
+                difficulty: quizData.difficulty,
+                correctAnswer: correctAnswer,
+                questionCount: quizData.quiz.questions.length
+            }
+
+            const resultsTitle = document.createElement("h2")
+            resultsTitle.textContent = "Quiz Results"
+
+            const scoreDisplay = document.createElement("h3")
+            scoreDisplay.textContent = `Final Score: ${score.toFixed(2)}%`
+
+            const scoreSummary = document.createElement("p")
+            scoreSummary.textContent = `You answered ${correctAnswer} out of ${quizData.quiz.questions.length} correctly`
+
+            resultsContainer.appendChild(resultsTitle)
+            resultsContainer.appendChild(scoreDisplay)
+            resultsContainer.appendChild(scoreSummary)
+
+            const reviewTitle = document.createElement("h3")
+            reviewTitle.textContent = "Answer Review"
+            resultsContainer.appendChild(reviewTitle)
+
+            quizData.quiz.questions.forEach((question, index) => {
+                const reviewCard = document.createElement("div")
+                reviewCard.classList.add("reviewCard")
+                const reviewQuestion = document.createElement("h4")
+                reviewQuestion.textContent = `${index + 1}. ${question.question}`
+                const answerStatus = document.createElement("p")
+                if (userAnswers[index] === question.correctAnswer) {
+                    answerStatus.textContent = "Correct!"
+                } else {
+                    answerStatus.textContent = "Incorrect!"
+                }
+                reviewCard.appendChild(reviewQuestion)
+                reviewCard.appendChild(answerStatus)
+
+
+                const userAnswerDisplay = document.createElement("p")
+                const correctAnswerDisplay = document.createElement("p")
+                const explanationDisplay = document.createElement("p")
+
+                userAnswerDisplay.textContent = `Your answer: ${question.options[userAnswers[index]]}`
+                correctAnswerDisplay.textContent = `Correct answer: ${question.options[question.correctAnswer]}`
+                explanationDisplay.textContent = `Explanation: ${question.explanation}`
+
+                reviewCard.appendChild(userAnswerDisplay)
+                reviewCard.appendChild(correctAnswerDisplay)
+                reviewCard.appendChild(explanationDisplay)
+
+                resultsContainer.appendChild(reviewCard)
+
+            })
+            try {
+                const response = await fetch("/api/results/save", {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(resultData)
+                })
+                const data = await response.json()
+                if (response.ok === true) {
+                    message.textContent = data.message
+                    sessionStorage.removeItem("currentQuiz")
+                } else if (response.status === 401) {
+                    window.location.href = "/login.html"
+                } else {
+                    message.textContent = data.message
+                }
+            } catch (error) {
+                message.textContent = "Failed to save quiz results. Please try again!"
+            }
+        })
+    } catch (error) {
+        console.log(error)
+        sessionStorage.removeItem("currentQuiz")
+        window.location.href = "/dashboard.html"
+    }
+}
+
+logoutBtn.addEventListener("click", async (event) => {
+    try {
+        const response = await fetch("/api/auth/logout", {
+            method: "POST",
+        } )
+        const data = await response.json()
+        if(response.ok === true){
+            sessionStorage.removeItem("currentQuiz")
+            window.location.href = "/login.html"
+        }else{
+            message.textContent = data.message
+        }
+    } catch (error) {
+        console.log(error)
+        message.textContent = "Something went wrong. Please try again!"
+    }
+})
