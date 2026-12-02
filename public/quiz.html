@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Ai Quiz Generator</h1>
+        <a href="/dashboard.html">Dashboard</a>
+        <button type="button" id="logoutBtn">Logout</button>
+    </header>
+    <main>
+        <h2 id="quizTitle"></h2>
+        <p id = "quizInfo"></p>
+        <p id = "message"></p>
+        <form id = "quizForm">
+            <div id = "questionsContainer">
+
+            </div>
+            <input type="submit" name="submitQuiz" id="submitQuiz" value="Submit Quiz">
+        </form>
+        <div id = "resultsContainer"></div>
+        
+    </main>
+    <script src="/js/quiz.js"></script>
+</body>
+
+</html>
