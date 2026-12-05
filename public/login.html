@@ -1,27 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
-<body>
+
+<body class="authPage">
+
     <main>
-        <h1>Ai Quiz Generator</h1>
-        <h2>Login Page</h2>
-        <p id = "message"></p>
-        <form id = 'loginForm'>
-            <label for="username">Enter Username</label>
-            <input type="text" id = "username" name = "username" placeholder="Enter Username" required>
+        <div class=authCard>
+            <h1>AI Quiz Generator</h1>
+            <h2>Welcome Back! 👋</h2>
+            <p>Login to create quizzes and track your progress!</p>
+            <p id="message"></p>
+            <form id='loginForm'>
+                <label for="username">Enter Username</label>
+                <input type="text" id="username" name="username" placeholder="Username" required>
 
-            <label for="password">Enter Password</label>
-            <input type="password" name="password" id="password" placeholder="Enter Password" required>
+                <label for="password">Enter Password</label>
+                <input type="password" name="password" id="password" placeholder="Password" required>
 
-            <input type="submit" name="submit" id="submit" value="Submit">
-        </form>
-        <a href="/signup.html">Don't Have an account? Signup here!</a>
+                <input type="submit" name="submit" id="submit" value="Login">
+            </form>
+            <a href="/signup.html">Don't Have an account? Sign up here!</a>
+        </div>
     </main>
+
     <script src="/js/login.js"></script>
 </body>
+
 </html>

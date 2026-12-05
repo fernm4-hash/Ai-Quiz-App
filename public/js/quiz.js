@@ -98,10 +98,14 @@ if (!storedQuiz) {
 
             const scoreSummary = document.createElement("p")
             scoreSummary.textContent = `You answered ${correctAnswer} out of ${quizData.quiz.questions.length} correctly`
+            
+            const scoreCard = document.createElement("div")
+            scoreCard.classList.add("scoreCard")
 
-            resultsContainer.appendChild(resultsTitle)
-            resultsContainer.appendChild(scoreDisplay)
-            resultsContainer.appendChild(scoreSummary)
+            scoreCard.appendChild(resultsTitle)
+            scoreCard.appendChild(scoreDisplay)
+            scoreCard.appendChild(scoreSummary)
+            resultsContainer.appendChild(scoreCard)
 
             const reviewTitle = document.createElement("h3")
             reviewTitle.textContent = "Answer Review"
@@ -115,8 +119,10 @@ if (!storedQuiz) {
                 const answerStatus = document.createElement("p")
                 if (userAnswers[index] === question.correctAnswer) {
                     answerStatus.textContent = "Correct!"
+                    answerStatus.classList.add("correctAnswer")
                 } else {
                     answerStatus.textContent = "Incorrect!"
+                    answerStatus.classList.add("incorrectAnswer")
                 }
                 reviewCard.appendChild(reviewQuestion)
                 reviewCard.appendChild(answerStatus)

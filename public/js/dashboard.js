@@ -14,7 +14,7 @@ async function loadUser() {
         })
         const data = await response.json()
         if (response.ok === true) {
-            welcomeMsg.textContent = `Welcome, ${data.username}!`
+            welcomeMsg.textContent = `Welcome, ${data.username}! 👋`
         } else if (response.status === 401) {
             window.location.href = "/login.html"
         } else {
@@ -31,12 +31,12 @@ logoutBtn.addEventListener("click", async (event) => {
     try {
         const response = await fetch("/api/auth/logout", {
             method: "POST",
-        } )
+        })
         const data = await response.json()
-        if(response.ok === true){
+        if (response.ok === true) {
             window.location.href = "/login.html"
             sessionStorage.removeItem("currentQuiz")
-        }else{
+        } else {
             message.textContent = data.message
         }
     } catch (error) {
@@ -45,7 +45,7 @@ logoutBtn.addEventListener("click", async (event) => {
     }
 })
 
-quizForm.addEventListener("submit", async (event)=>{
+quizForm.addEventListener("submit", async (event) => {
     event.preventDefault()
     const topicValue = topic.value.trim()
     const difficultyValue = difficulty.value
@@ -55,16 +55,16 @@ quizForm.addEventListener("submit", async (event)=>{
     generateQuiz.value = "Creating Quiz..."
     message.textContent = "AI is generating your quiz. Please wait..."
 
-    try{
+    try {
         const response = await fetch("/api/quiz/generate", {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({topic: topicValue, difficulty: difficultyValue, questionCount: questionCountValue})
-        } )
+            body: JSON.stringify({ topic: topicValue, difficulty: difficultyValue, questionCount: questionCountValue })
+        })
         const data = await response.json()
-        if(response.ok === true){
+        if (response.ok === true) {
             message.textContent = "Quiz generated successfully!"
             const quizData = {
                 quiz: data.quiz,
@@ -72,18 +72,18 @@ quizForm.addEventListener("submit", async (event)=>{
                 difficulty: difficultyValue,
                 questionCount: questionCountValue
             }
-            
+
             sessionStorage.setItem("currentQuiz", JSON.stringify(quizData))
             window.location.href = "/quiz.html"
-        }else if(response.status === 401){
+        } else if (response.status === 401) {
             window.location.href = "/login.html"
-        }else{
+        } else {
             message.textContent = data.message
         }
-    }catch(error){
+    } catch (error) {
         console.log(error)
         message.textContent = "Something went wrong. Please try again!"
-    }finally{
+    } finally {
         generateQuiz.disabled = false
         generateQuiz.value = "Generate Quiz"
     }

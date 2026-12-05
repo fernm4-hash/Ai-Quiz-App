@@ -10,29 +10,33 @@
 
 <body>
     <header>
-        <h1>Ai Quiz Generator</h1>
+        <h1>AI Quiz Generator</h1>
         <a href="/stats.html">Stats</a>
         <button type="button" id="logoutBtn">Logout</button>
     </header>
     <main>
         <h2 id="welcomeMsg">Welcome User</h2>
-        <p id = "message"></p>
-        <form id = "quizForm">
-            <label for="topic">Topic</label>
-            <input type="text" name="topic" id="topic" maxlength="100" required>
+        <div class="dashboardCard">
+            <h2>Generate a Quiz</h2>
+            <p>Customize your quiz and test your knowledge on any topic.</p>
+            <p id="message"></p>
+            <form id="quizForm">
+                <label for="topic">Topic</label>
+                <input type="text" name="topic" id="topic" maxlength="100" required>
 
-            <label for="difficulty">Difficulty</label>
-            <select name="difficulty" id="difficulty" required>
-                <option value="easy">Easy</option>
-                <option value="medium">Medium</option>
-                <option value="hard">Hard</option>
-            </select>
+                <label for="difficulty">Difficulty</label>
+                <select name="difficulty" id="difficulty" required>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
 
-            <label for="questionCount">Question Count</label>
-            <input type="number" name="questionCount" id="questionCount" value="5" max="10" min="1" step="1">
+                <label for="questionCount">Number of questions</label>
+                <input type="number" name="questionCount" id="questionCount" value="5" max="10" min="1" step="1" required>
 
-            <input type="submit" name="generateQuiz" id="generateQuiz" value="Generate Quiz">
-        </form>
+                <input type="submit" name="generateQuiz" id="generateQuiz" value="Generate Quiz">
+            </form>
+        </div>
     </main>
     <script src="/js/dashboard.js"></script>
 </body>
