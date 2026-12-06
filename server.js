@@ -15,6 +15,10 @@ const port = process.env.PORT || 3000;
 
 app.use(express.json())
 
+if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1)
+}
+
 app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -24,23 +28,23 @@ app.use(session({
     }),
     cookie: {
         httpOnly: true,
-        secure: false,
+        secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
         maxAge: 1000 * 60 * 60 * 24
     }
 }))
 
-function requirePageAuth(req, res, next){
-    if(req.session.userId){
+function requirePageAuth(req, res, next) {
+    if (req.session.userId) {
         next()
-    }else{
+    } else {
         res.redirect("/login.html")
     }
 }
 
-app.use("/dashboard.html",requirePageAuth)
-app.use("/quiz.html",requirePageAuth)
-app.use("/stats.html",requirePageAuth)
+app.use("/dashboard.html", requirePageAuth)
+app.use("/quiz.html", requirePageAuth)
+app.use("/stats.html", requirePageAuth)
 
 
 app.use(express.static("public"))
