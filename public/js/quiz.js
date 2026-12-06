@@ -14,7 +14,6 @@ if (!storedQuiz) {
 } else {
     try {
         const quizData = JSON.parse(storedQuiz)
-        console.log(quizData)
         quizTitle.textContent = quizData.quiz.title
         quizInfo.textContent = `Difficulty: ${quizData.difficulty} | Questions: ${quizData.questionCount}`
         quizData.quiz.questions.forEach((question, index) => {

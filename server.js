@@ -60,7 +60,7 @@ app.get('/', (req, res) => {
 mongoose.connect(process.env.MONGODB_URI).then(() => {
     console.log("Connected to MongoDB successfully!")
     app.listen(port, () => {
-        console.log("Connected to port 3000")
+        console.log(`Connected to port ${port}`)
     })
 }).catch((error) => {
     console.error(error.message)
