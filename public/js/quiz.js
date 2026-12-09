@@ -101,9 +101,36 @@ if (!storedQuiz) {
             const scoreCard = document.createElement("div")
             scoreCard.classList.add("scoreCard")
 
+            const retryButton = document.createElement("button")
+            retryButton.textContent = "Play Again!"
+            retryButton.classList.add("retryBtn")
+            retryButton.disabled = true
+            retryButton.type = "button"
+
+            retryButton.addEventListener("click", (event)=>{
+                quizComplete = false
+                submitQuiz.disabled = false
+                submitQuiz.value = "Submit Quiz"
+
+                radioButtons.forEach((button) =>{
+                    button.disabled = false
+                    button.checked = false
+                }) 
+                resultsContainer.textContent = ""
+                message.textContent = ""
+                sessionStorage.setItem("currentQuiz", JSON.stringify(quizData))
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                })
+            })
+
+            
+
             scoreCard.appendChild(resultsTitle)
             scoreCard.appendChild(scoreDisplay)
             scoreCard.appendChild(scoreSummary)
+            scoreCard.appendChild(retryButton)
             resultsContainer.appendChild(scoreCard)
 
             const reviewTitle = document.createElement("h3")
@@ -154,6 +181,7 @@ if (!storedQuiz) {
                 if (response.ok === true) {
                     message.textContent = data.message
                     sessionStorage.removeItem("currentQuiz")
+                    retryButton.disabled = false
                 } else if (response.status === 401) {
                     window.location.href = "/login.html"
                 } else {
