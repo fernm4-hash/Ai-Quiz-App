@@ -1,20 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #6C3CE1;
+    --primary-hover: #5730BF;
+    --secondary: #FFB703;
+    --secondary-hover: #E5A400;
+    --background: #F5F3FF;
+    --card-background: #FFFFFF;
+    --text: #24163D;
+    --muted-text: #6B647C;
+    --correct: #15803D;
+    --incorrect: #BE123C;
+    --border: #DDD6EE;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Poppins", sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #F3F4F6;
-    color: #1F2937;
+    background-color: var(--background);
+    color: var(--text);
     line-height: 1.6;
 }
 
 header {
-    background-color: #2563EB;
+    background-color: var(--primary);
     color: white;
-    padding: 15px 30px;
+    padding: 20px 30px;
     display: flex;
     align-items: center;
     gap: 20px;
@@ -47,19 +63,16 @@ main h2 {
 
 button,
 input[type="submit"] {
-    background-color: #2563EB;
-    color: white;
+    background-color: var(--secondary);
+    color: var(--text);
     border: none;
-    border-radius: 6px;
+    border-radius: 12px;
     padding: 12px 20px;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-}
-
-button:hover,
-input[type="submit"]:hover {
-    background-color: #1D4ED8;
+    font-family: inherit;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 button:disabled,
@@ -68,18 +81,44 @@ input[type="submit"]:disabled {
     cursor: not-allowed;
 }
 
+button:not(:disabled):hover,
+input[type="submit"]:not(:disabled):hover {
+    background-color: var(--secondary-hover);
+    transform: translateY(-2px);
+}
+
+.authCard, .dashboardCard, .questionCard, .reviewCard, .scoreCard, .statCard, .difficultyCard{
+    background-color: var(--card-background);
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(108, 60, 225, 0.1);
+    border: 1px solid var(--border);
+}
+
 input[type="text"],
 input[type="email"],
 input[type="password"],
 input[type="number"],
 select {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #D1D5DB;
-    border-radius: 6px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
     font-size: 16px;
-    background-color: white;
+    background-color: var(--card-background);
     margin-bottom: 15px;
+    font-family: inherit;
+    color: var(--text);
+    transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+select:focus{
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(108, 60, 225, 0.15);
 }
 
 form label {
@@ -95,7 +134,7 @@ form label {
 
 #logoutBtn:hover {
     background-color: white;
-    color: #2563EB;
+    color: var(--primary);
 }
 
 .authPage {
@@ -104,15 +143,14 @@ form label {
     align-items: center;
     min-height: 100vh;
     padding: 20px;
+    background: linear-gradient(135deg, var(--primary), #A855F7);
 }
 
 .authCard {
-    background-color: white;
     width: 100%;
-    max-width: 500px;
+    max-width: 450px;
     padding: 40px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
 }
 
 .authCard h1,
@@ -126,7 +164,7 @@ form label {
 }
 
 .authCard a {
-    color: #2563EB;
+    color: var(--primary);
     text-decoration: none;
     font-weight: bold;
     display: block;
@@ -140,18 +178,15 @@ form label {
 
 .authCard p {
     text-align: center;
-    color: #6B7280;
+    color: var(--muted-text);
 }
 
 .authCard h1{
-    color: #2563EB;
+    color: var(--primary);
 }
 
 .dashboardCard{
-    background-color: white;
     padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     margin-top: 20px;
     max-width: 700px;
     margin-left: auto;
@@ -167,14 +202,11 @@ form label {
 }
 
 .dashboardCard p {
-    color: #6B7280;
+    color: var(--muted-text);
 }
 
 .questionCard{
-    background-color: white;
     padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     margin-bottom: 20px;
 }
 
@@ -188,10 +220,11 @@ form label {
     display: flex;
     align-items: center;
     gap: 10px;
-    background-color: #F3F4F6;
+    background-color: var(--background);
     padding: 12px;
     border-radius: 12px;
     margin-bottom: 10px;
+    transition: background-color 0.2s ease;
 }
 
 .option label {
@@ -202,15 +235,15 @@ form label {
 
 .option input[type="radio"]{
     cursor: pointer;
-    accent-color: #2563EB;
+    accent-color: var(--primary);
 }
 
 .option:hover{
-    background-color: #E5E7EB;
+    background-color: #EDE9FE;
 }
 
 .option:has(input[type="radio"]:checked){
-    background-color: #DBEAFE;
+    background-color: #DDD6FE;
 }
 
 #resultsContainer{
@@ -218,10 +251,7 @@ form label {
 }
 
 .reviewCard{
-    background-color: white;
     padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     margin-bottom: 20px;
 }
 
@@ -232,26 +262,23 @@ form label {
 }
 
 .correctAnswer{
-    color: #16A34A;
+    color: var(--correct);
     font-weight: bold;
 }
 
 .incorrectAnswer{
-    color: #DC2626;
+    color: var(--incorrect);
     font-weight: bold;
 }
 
 .scoreCard{
-    background-color: white;
     padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     text-align: center;
     margin-bottom: 25px;
 }
 
 .scoreCard h3 {
-    color: #2563EB;
+    color: var(--primary);
     font-size: 32px;
     margin: 10px 0;
 }
@@ -262,7 +289,7 @@ form label {
 }
 
 #quizInfo{
-    color: #6B7280;
+    color: var(--muted-text);
     font-size: 16px;
     margin-bottom: 25px;
     text-transform: capitalize;
@@ -280,10 +307,7 @@ form label {
 }
 
 .statCard{
-    background-color: white;
     padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     text-align: center;
 }
 
@@ -291,21 +315,18 @@ form label {
     margin-top: 0;
     margin-bottom: 10px;
     font-size: 18px;
-    color:#6B7280;
+    color:var(--muted-text);
 }
 
 .statCard p {
     font-size: 32px;
     font-weight: bold;
-    color: #2563EB;
+    color: var(--primary);
     margin: 0;
 }
 
 .difficultyCard{
-    background-color: white;
     padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     margin-bottom: 20px;
 }
 
@@ -318,13 +339,13 @@ form label {
 
 .difficultyCard p{
     margin: 5px 0;
-    color: #6B7280;
+    color: var(--muted-text);
 }
 
 .progressBar{
     width: 100%;
     height: 14px;
-    background-color: #E5E7EB;
+    background-color: var(--background);
     border-radius: 10px;
     overflow: hidden;
     margin-top: 15px;
@@ -332,7 +353,7 @@ form label {
 
 .progressFill{
     height: 100%;
-    background-color: #2563EB;
+    background-color: var(--primary);
     border-radius: 10px;
     transition: width 0.3s ease;
 }
