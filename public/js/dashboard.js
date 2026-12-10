@@ -3,9 +3,9 @@ const logoutBtn = document.getElementById("logoutBtn")
 const message = document.getElementById("message")
 const quizForm = document.getElementById("quizForm")
 const topic = document.getElementById("topic")
-const difficulty = document.getElementById("difficulty")
 const questionCount = document.getElementById("questionCount")
 const generateQuiz = document.getElementById("generateQuiz")
+const topicButton = document.querySelectorAll(".topicBtn") 
 
 async function loadUser() {
     try {
@@ -45,9 +45,16 @@ logoutBtn.addEventListener("click", async (event) => {
     }
 })
 
+topicButton.forEach((button)=>{
+    button.addEventListener("click", event=>{
+        topic.value = button.dataset.topic
+    })
+})
+
 quizForm.addEventListener("submit", async (event) => {
     event.preventDefault()
     const topicValue = topic.value.trim()
+    const difficulty = document.querySelector("input[name='difficulty']:checked")
     const difficultyValue = difficulty.value
     const questionCountValue = Number(questionCount.value)
 
@@ -85,7 +92,7 @@ quizForm.addEventListener("submit", async (event) => {
         message.textContent = "Something went wrong. Please try again!"
     } finally {
         generateQuiz.disabled = false
-        generateQuiz.value = "Generate Quiz"
+        generateQuiz.value = "Lets Play!"
     }
 
 })

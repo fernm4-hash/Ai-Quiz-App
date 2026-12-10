@@ -4,37 +4,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Trivia Time! - Play</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 
 <body>
     <header>
-        <h1>AI Quiz Generator</h1>
-        <a href="/stats.html">Stats</a>
+        <h1>⚡ Trivia Time!</h1>
+        <a href="/stats.html">My Stats</a>
         <button type="button" id="logoutBtn">Logout</button>
     </header>
     <main>
-        <h2 id="welcomeMsg">Welcome User</h2>
+        <div class="welcomeBanner">
+            <h2 id="welcomeMsg">Welcome User</h2>
+            <p>Pick a topic, challenge yourself, and beat your personal best!</p>
+        </div>
         <div class="dashboardCard">
-            <h2>Generate a Quiz</h2>
-            <p>Customize your quiz and test your knowledge on any topic.</p>
+            <h2>🎮 Start a New Game</h2>
+            <p>What are we playing today?</p>
             <p id="message"></p>
             <form id="quizForm">
-                <label for="topic">Topic</label>
-                <input type="text" name="topic" id="topic" maxlength="100" required>
+                <label for="topic">Choose your topic</label>
+                <input type="text" name="topic" id="topic" maxlength="100" required placeholder="Enter any topic...">
 
-                <label for="difficulty">Difficulty</label>
-                <select name="difficulty" id="difficulty" required>
-                    <option value="easy">Easy</option>
-                    <option value="medium">Medium</option>
-                    <option value="hard">Hard</option>
-                </select>
+                <p>Need some inspiration?</p>
+
+                <div class="suggestedTopics">
+                    <button type="button" class="topicBtn" data-topic="Video Games">
+                        🎮 Video Games
+                    </button>
+
+                    <button type="button" class="topicBtn" data-topic="Movies">
+                        🎬 Movies
+                    </button>
+
+                    <button type="button" class="topicBtn" data-topic="Music">
+                        🎵 Music
+                    </button>
+
+                    <button type="button" class="topicBtn" data-topic="Geography">
+                        🌎 Geography
+                    </button>
+
+                    <button type="button" class="topicBtn" data-topic="Animals">
+                        🐾 Animals
+                    </button>
+
+                    <button type="button" class="topicBtn" data-topic="Food">
+                        🍕 Food
+                    </button>
+
+                    <button type="button" class="topicBtn" data-topic="Sports">
+                        🏆 Sports
+                    </button>
+
+                    <button type="button" class="topicBtn" data-topic="Space">
+                        🚀 Space
+                    </button>
+                </div>
+
+                <fieldset class = "difficultySelector">
+                    <legend>Choose your difficulty</legend>
+
+                    <input type="radio" name="difficulty" id="easy" value="easy" checked>
+                    <label for="easy">😊 Easy</label>
+
+                    <input type="radio" name="difficulty" id="medium" value="medium">
+                    <label for="medium">🔥 Medium</label>
+
+                    <input type="radio" name="difficulty" id="hard" value="hard">
+                    <label for="hard">☠️ Hard</label>
+                </fieldset>
 
                 <label for="questionCount">Number of questions</label>
-                <input type="number" name="questionCount" id="questionCount" value="5" max="10" min="1" step="1" required>
+                <input type="number" name="questionCount" id="questionCount" value="5" max="10" min="1" step="1"
+                    required>
 
-                <input type="submit" name="generateQuiz" id="generateQuiz" value="Generate Quiz">
+                <input type="submit" name="generateQuiz" id="generateQuiz" value="Let's Play!">
             </form>
         </div>
     </main>
