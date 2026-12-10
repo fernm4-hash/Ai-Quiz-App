@@ -183,6 +183,9 @@ form label {
 
 .authCard h1{
     color: var(--primary);
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 10px;
 }
 
 .dashboardCard{
