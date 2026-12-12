@@ -1,8 +1,8 @@
-# AI Quiz Generator
+# Trivia Time
 
 ## Project Overview
 
-The AI Quiz Generator is a full-stack web app that allows users to create customized multiple-choice quizzes using Gemini API. Users can select their own topic, difficulty level, and 1 - 10 number of questions. After completing a quiz, users receive their score, correct answers, and explanations. The app also stores quiz results in MongoDB, allowing users to track their stats.
+Trivia time is a full-stack web app that allows users to create customized multiple-choice trivia quizzes using Gemini API. Users can select their own topic, difficulty level, and 1 - 10 number of questions. After completing a quiz, users receive their score, correct answers, and explanations. The app also stores quiz results in MongoDB, allowing users to track their stats.
 
 ## Features
 
@@ -26,6 +26,7 @@ The AI Quiz Generator is a full-stack web app that allows users to create custom
 - Review of correct and incorrect answers.
 - Explanations for each question.
 - Quiz results saved to MongoDB.
+- Replay functionality
 
 ### Personal Statistics
 - Total quizzes completed.
@@ -172,3 +173,7 @@ and allows user sessions to persist across server restarts.
 |------------|-------|
 | Username | test |
 | Password | test |
+
+## Deployed Site Link
+
+https://ai-quiz-app-lfy8.onrender.com/stats.html
