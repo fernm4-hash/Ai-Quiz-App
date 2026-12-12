@@ -9,6 +9,7 @@ Trivia time is a full-stack web app that allows users to create customized multi
 ### User Authentication
 - User registration and login.
 - Secure password hashing using bcrypt.
+-Passwords Must be atleast 12 characters in length and cannot exceed 72 bytes   
 - Session-based authentication.
 - Protected pages accessible only to authenticated users.
 - Logout functionality.

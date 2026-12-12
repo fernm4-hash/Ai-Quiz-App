@@ -30,8 +30,8 @@ router.post('/signup', async (req, res) => {
             return res.status(400).json({ "message": "Invalid email format!" })
         }
 
-        if (password.length < 4) {
-            return res.status(400).json({ "message": "Password must be at least 4 characters!" })
+        if (password.length < 12) {
+            return res.status(400).json({ "message": "Password must be at least 12 characters!" })
         }
 
         if (Buffer.byteLength(password, "utf8") > 72) {

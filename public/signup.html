@@ -24,7 +24,10 @@
                 <input type="email" id="email" name="email" placeholder="Email" required>
 
                 <label for="password">Password</label>
-                <input type="password" name="password" id="password" placeholder="Password" required>
+                <input type="password" name="password" id="password" placeholder="Password" minlength="12"
+                    aria-describedby="passwordHint" required>
+                    
+                <p class="passwordHint" id="passwordHint">Password must be at least 12 characters and no more than 72 bytes.</p>
 
                 <label for="confirmPassword">Confirm Password</label>
                 <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm Password"
