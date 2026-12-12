@@ -21,12 +21,20 @@ async function loadStats() {
             for (const difficulty in data.difficultyStats){
                 const difficultyCard = document.createElement("div")
                 difficultyCard.classList.add("difficultyCard")
+                difficultyCard.classList.add(difficulty)
 
                 const difficultyTitle = document.createElement("h3")
-                difficultyTitle.textContent = difficulty
+                if(difficulty === "easy"){
+                    difficultyTitle.textContent = `😊 ${difficulty}`
+                } else if(difficulty === "medium"){
+                    difficultyTitle.textContent = `🔥 ${difficulty}`
+                }else{
+                    difficultyTitle.textContent = `☠️ ${difficulty}`
+                }
+                
 
                 const quizCount = document.createElement("p")
-                quizCount.textContent = `Quizzes Completed: ${data.difficultyStats[difficulty].count}`
+                quizCount.textContent = `Games Played: ${data.difficultyStats[difficulty].count}`
 
                 const difficultyAverage = document.createElement("p")
                 difficultyAverage.textContent = `Average Score: ${data.difficultyStats[difficulty].averageScore.toFixed(2)}%`
@@ -78,4 +86,3 @@ logoutBtn.addEventListener("click", async (event) => {
 
 
 loadStats()
-

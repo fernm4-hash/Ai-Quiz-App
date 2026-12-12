@@ -4,35 +4,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stats</title>
+    <title>Trivia Time! - Stats</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 
 <body>
     <header>
-        <h1>Ai Quiz Generator</h1>
-        <a href="/dashboard.html">Dashboard</a>
+        <h1>⚡ Trivia Time!</h1>
+        <a href="/dashboard.html">Play</a>
         <button type="button" id="logoutBtn">Logout</button>
     </header>
     <main>
-        <h2>Your stats</h2>
+        <div class="statsBanner">
+            <h2>🏆 My Stats</h2>
+            <p>Track your progress and beat your personal best!</p>
+        </div>
         <p id="message"></p>
         <div id="statsContainer">
             <div class="statCard">
-                <h3>Total Quizzes</h3>
+                <span class = "statIcon">🎮</span>
+                <h3>Games Played</h3>
                 <p id="totalQuizzes">0</p>
             </div>
             <div class="statCard">
+                <span class = "statIcon">🎯</span>
+                <h3>Questions Answered</h3>
+                <p id="totalQuestions">0</p>
+            </div>
+            <div class="statCard">
+                <span class = "statIcon">📊</span>
                 <h3>Average Score</h3>
                 <p id="averageScore">0%</p>
             </div>
             <div class="statCard">
-                <h3>Highest Score</h3>
+                <span class = "statIcon">🏆</span>
+                <h3>Personal Best</h3>
                 <p id="highestScore">0%</p>
-            </div>
-            <div class="statCard">
-                <h3>Questions Answered</h3>
-                <p id="totalQuestions">0</p>
             </div>
         </div>
 
