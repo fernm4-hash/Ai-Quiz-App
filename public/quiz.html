@@ -4,28 +4,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz</title>
+    <title>Trivia Time! - Quiz</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 
 <body>
     <header>
-        <h1>Ai Quiz Generator</h1>
-        <a href="/dashboard.html">Dashboard</a>
+        <h1>⚡ Trivia Time!</h1>
+        <a href="/dashboard.html">Play</a>
         <button type="button" id="logoutBtn">Logout</button>
     </header>
     <main>
-        <h2 id="quizTitle"></h2>
-        <p id = "quizInfo"></p>
-        <p id = "message"></p>
-        <form id = "quizForm">
-            <div id = "questionsContainer">
+        <div class="quizBanner">
+            <h2 id="quizTitle"></h2>
+            <p id="quizInfo"></p>
+            <p id="quizProgressText">0 / 5 answered</p>
+            <div class="quizProgressBar">
+                <div id="quizProgressFill"></div>
+            </div>
+        </div>
+
+        <p id="message"></p>
+        <form id="quizForm">
+            <div id="questionsContainer">
 
             </div>
-            <input type="submit" name="submitQuiz" id="submitQuiz" value="Submit Quiz">
+            <input type="submit" name="submitQuiz" id="submitQuiz" value="🏁 Finish Quiz!">
         </form>
-        <div id = "resultsContainer"></div>
-        
+        <div id="resultsContainer"></div>
+
     </main>
     <script src="/js/quiz.js"></script>
 </body>

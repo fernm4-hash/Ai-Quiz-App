@@ -321,13 +321,15 @@ form label {
     align-items: center;
     gap: 10px;
     background-color: var(--background);
-    padding: 12px;
+    padding: 15px;
+    border: 2px solid var(--border);
+    cursor: pointer;
     border-radius: 12px;
     margin-bottom: 10px;
-    transition: background-color 0.2s ease;
+    transition: all 0.2s ease;
 }
 
-.option label {
+.option span {
     font-weight: normal;
     cursor: pointer;
     flex: 1;
@@ -340,10 +342,13 @@ form label {
 
 .option:hover {
     background-color: #EDE9FE;
+    border-color: var(--primary);
+    transform: translateX(3px);
 }
 
 .option:has(input[type="radio"]:checked) {
     background-color: #DDD6FE;
+    border-color: var(--primary);
 }
 
 #resultsContainer {
@@ -372,15 +377,50 @@ form label {
 }
 
 .scoreCard {
-    padding: 30px;
+    background: linear-gradient(135deg, var(--primary), #A855F7);
+    padding: 40px 30px;
+    color: white;
     text-align: center;
+    border-radius:20px;
+    border: none;
     margin-bottom: 25px;
 }
 
-.scoreCard h3 {
-    color: var(--primary);
-    font-size: 32px;
+.scoreDisplay {
+    color: var(--secondary);
+    font-size: 64px;
+    font-weight: 700;
     margin: 10px 0;
+    line-height: 1.2;
+}
+
+.scoreSummary{
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.starRating{
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    font-size: 36px;
+    margin-top: 15px;
+}
+
+.filledStar{
+    color: var(--secondary);
+}
+
+
+.emptyStar{
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.performanceMessage{
+    font-size: 16px;
+    margin-bottom: 25px
 }
 
 #submitQuiz {
@@ -388,8 +428,33 @@ form label {
     margin-top: 10px;
 }
 
+.quizBanner{
+    background: linear-gradient(135deg, var(--primary), #A855F7);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 20px rgba(108, 60, 225, 0.2);
+}
+
+.quizProgressBar{
+    width: 100%;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#quizProgressFill{
+    width: 0%;
+    height: 100%;
+    background-color: var(--secondary);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
 #quizInfo {
-    color: var(--muted-text);
+    color: white;
     font-size: 16px;
     margin-bottom: 25px;
     text-transform: capitalize;
@@ -397,6 +462,43 @@ form label {
 
 #quizTitle {
     margin-bottom: 5px;
+}
+
+.questionHeader{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.questionNumber{
+    background-color: var(--primary);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.questionHeader h3{
+    margin: 0;
+    font-size: 18px;
+}
+
+.correctCard{
+    border-left: 6px solid var(--correct);
+}
+
+.incorrectCard{
+    border-left:6px solid var(--incorrect);
+}
+
+.answerExplanation{
+    background-color:var(--background);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 0;
 }
 
 #statsContainer {

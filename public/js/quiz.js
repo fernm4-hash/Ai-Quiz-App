@@ -6,6 +6,8 @@ const quizForm = document.getElementById("quizForm")
 const questionsContainer = document.getElementById("questionsContainer")
 const submitQuiz = document.getElementById("submitQuiz")
 const resultsContainer = document.getElementById("resultsContainer")
+const quizProgressText = document.getElementById("quizProgressText")
+const quizProgressFill = document.getElementById("quizProgressFill")
 
 const storedQuiz = sessionStorage.getItem("currentQuiz")
 
@@ -19,9 +21,18 @@ if (!storedQuiz) {
         quizData.quiz.questions.forEach((question, index) => {
             const questionCard = document.createElement("div")
             questionCard.classList.add("questionCard")
+
+            const questionHeader = document.createElement("div")
+            questionHeader.classList.add("questionHeader")
+            const questionNumber = document.createElement("span")
+            questionNumber.classList.add("questionNumber")
+            questionNumber.textContent = `Q${index + 1}`
             const questionTitle = document.createElement("h3")
-            questionTitle.textContent = `${index + 1}. ${question.question}`
-            questionCard.appendChild(questionTitle)
+            questionTitle.textContent = question.question
+            questionHeader.appendChild(questionNumber)
+            questionHeader.appendChild(questionTitle)
+            questionCard.appendChild(questionHeader)
+
             questionsContainer.appendChild(questionCard)
 
             question.options.forEach((option, optionIndex) => {
@@ -31,10 +42,9 @@ if (!storedQuiz) {
                 radioBtn.value = optionIndex
                 radioBtn.id = `question${index}-option${optionIndex}`
                 radioBtn.required = true
-                const labelBtn = document.createElement("label")
-                labelBtn.htmlFor = radioBtn.id
+                const labelBtn = document.createElement("span")
                 labelBtn.textContent = option
-                const optionDiv = document.createElement("div")
+                const optionDiv = document.createElement("label")
                 optionDiv.classList.add("option")
                 optionDiv.appendChild(radioBtn)
                 optionDiv.appendChild(labelBtn)
@@ -43,6 +53,20 @@ if (!storedQuiz) {
         });
 
         let quizComplete = false
+
+        function updateQuizProgress() {
+            const answeredQuestions = questionsContainer.querySelectorAll('input[type="radio"]:checked').length
+            const totalQuestions = quizData.quiz.questions.length
+            const percentage = (answeredQuestions / totalQuestions) * 100
+            quizProgressText.textContent = `${answeredQuestions} / ${totalQuestions} answered`
+            quizProgressFill.style.width = `${percentage}%`
+        }
+
+        updateQuizProgress()
+
+        questionsContainer.addEventListener("change", () => {
+            updateQuizProgress()
+        })
 
         quizForm.addEventListener("submit", async (event) => {
             event.preventDefault()
@@ -64,7 +88,7 @@ if (!storedQuiz) {
             quizComplete = true
 
             submitQuiz.disabled = true
-            submitQuiz.value = "Quiz Complete"
+            submitQuiz.value = "🏁 Finish Quiz!"
 
             const radioButtons = questionsContainer.querySelectorAll('input[type="radio"]')
 
@@ -81,6 +105,26 @@ if (!storedQuiz) {
             })
             const score = (correctAnswer / quizData.quiz.questions.length) * 100
 
+            let performanceTitle = ""
+            let performanceMessage = ""
+
+            if(score === 100){
+                performanceTitle = "🏆 Perfect Score!"
+                performanceMessage = "You nailed every question!"
+            }
+            else if(score >= 80){
+                performanceTitle = "🎉 Amazing Job!"
+                performanceMessage = "You're a trivia superstar!"
+            }
+            else if(score >= 60){
+                performanceTitle = "👏 Nice Work!"
+                performanceMessage = "You're getting the hang of it!"
+            }
+            else{
+                performanceTitle = "💪 Keep Playing!"
+                performanceMessage = "Every round is a chance to improve!"
+            }
+
 
             const resultData = {
                 topic: quizData.topic,
@@ -90,16 +134,37 @@ if (!storedQuiz) {
             }
 
             const resultsTitle = document.createElement("h2")
-            resultsTitle.textContent = "Quiz Results"
+            resultsTitle.textContent = performanceTitle
 
             const scoreDisplay = document.createElement("h3")
-            scoreDisplay.textContent = `Final Score: ${score.toFixed(2)}%`
+            scoreDisplay.textContent = `${correctAnswer} / ${quizData.quiz.questions.length}`
+            scoreDisplay.classList.add("scoreDisplay")
 
             const scoreSummary = document.createElement("p")
-            scoreSummary.textContent = `You answered ${correctAnswer} out of ${quizData.quiz.questions.length} correctly`
-            
+            scoreSummary.textContent = `FINAL SCORE: ${score.toFixed(2)}%`
+            scoreSummary.classList.add("scoreSummary")
+
+            const starRating = document.createElement("div")
+            starRating.classList.add("starRating")
+
+            const filledStars = Math.floor(score/20)
+            for(let i = 1; i < 6; i++){
+                const star = document.createElement("span")
+                star.textContent = "★"
+                if(i <= filledStars){
+                    star.classList.add("filledStar")
+                }else{
+                    star.classList.add("emptyStar")
+                }
+                starRating.appendChild(star)
+            }
+
             const scoreCard = document.createElement("div")
             scoreCard.classList.add("scoreCard")
+
+            const performanceDisplay = document.createElement("p")
+            performanceDisplay.textContent = performanceMessage
+            performanceDisplay.classList.add("performanceMessage")
 
             const retryButton = document.createElement("button")
             retryButton.textContent = "Play Again!"
@@ -107,15 +172,16 @@ if (!storedQuiz) {
             retryButton.disabled = true
             retryButton.type = "button"
 
-            retryButton.addEventListener("click", (event)=>{
+            retryButton.addEventListener("click", (event) => {
                 quizComplete = false
                 submitQuiz.disabled = false
-                submitQuiz.value = "Submit Quiz"
+                submitQuiz.value = "🏁 Finish Quiz!"
 
-                radioButtons.forEach((button) =>{
+                radioButtons.forEach((button) => {
                     button.disabled = false
                     button.checked = false
-                }) 
+                })
+                updateQuizProgress()
                 resultsContainer.textContent = ""
                 message.textContent = ""
                 sessionStorage.setItem("currentQuiz", JSON.stringify(quizData))
@@ -125,11 +191,13 @@ if (!storedQuiz) {
                 })
             })
 
-            
+
 
             scoreCard.appendChild(resultsTitle)
             scoreCard.appendChild(scoreDisplay)
             scoreCard.appendChild(scoreSummary)
+            scoreCard.appendChild(starRating)
+            scoreCard.appendChild(performanceDisplay)
             scoreCard.appendChild(retryButton)
             resultsContainer.appendChild(scoreCard)
 
@@ -144,11 +212,13 @@ if (!storedQuiz) {
                 reviewQuestion.textContent = `${index + 1}. ${question.question}`
                 const answerStatus = document.createElement("p")
                 if (userAnswers[index] === question.correctAnswer) {
-                    answerStatus.textContent = "Correct!"
+                    answerStatus.textContent = "✓ Correct!"
                     answerStatus.classList.add("correctAnswer")
+                    reviewCard.classList.add("correctCard")
                 } else {
-                    answerStatus.textContent = "Incorrect!"
+                    answerStatus.textContent = "✕ Incorrect!"
                     answerStatus.classList.add("incorrectAnswer")
+                    reviewCard.classList.add("incorrectCard")
                 }
                 reviewCard.appendChild(reviewQuestion)
                 reviewCard.appendChild(answerStatus)
@@ -157,6 +227,7 @@ if (!storedQuiz) {
                 const userAnswerDisplay = document.createElement("p")
                 const correctAnswerDisplay = document.createElement("p")
                 const explanationDisplay = document.createElement("p")
+                explanationDisplay.classList.add("answerExplanation")
 
                 userAnswerDisplay.textContent = `Your answer: ${question.options[userAnswers[index]]}`
                 correctAnswerDisplay.textContent = `Correct answer: ${question.options[question.correctAnswer]}`
@@ -202,12 +273,12 @@ logoutBtn.addEventListener("click", async (event) => {
     try {
         const response = await fetch("/api/auth/logout", {
             method: "POST",
-        } )
+        })
         const data = await response.json()
-        if(response.ok === true){
+        if (response.ok === true) {
             sessionStorage.removeItem("currentQuiz")
             window.location.href = "/login.html"
-        }else{
+        } else {
             message.textContent = data.message
         }
     } catch (error) {
@@ -215,3 +286,5 @@ logoutBtn.addEventListener("click", async (event) => {
         message.textContent = "Something went wrong. Please try again!"
     }
 })
+
+
